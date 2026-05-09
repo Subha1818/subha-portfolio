@@ -1,65 +1,171 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import heroImage from "../assets/subha.png"; // Importing the existing hero photo
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ParticleBackground from "./ParticleBackground";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function Hero() {
   const container = useRef();
-  const textTitle = useRef();
   const subtitle = useRef();
-  const imageContainer = useRef();
+
+  const roles = [
+    "Full Stack Developer_",
+    "Frontend Architect_",
+    "React Enthusiast_",
+    "Open to Internships_"
+  ];
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let timer;
+    const fullText = roles[currentRoleIndex];
+
+    if (!isDeleting && currentText === fullText) {
+      // Pause at the end of typing
+      timer = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && currentText === "") {
+      // Move to next role
+      setIsDeleting(false);
+      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+    } else {
+      // Typing or Deleting
+      const timeout = isDeleting ? 35 : 60;
+      timer = setTimeout(() => {
+        setCurrentText(fullText.substring(0, currentText.length + (isDeleting ? -1 : 1)));
+      }, timeout);
+    }
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, currentRoleIndex, roles]);
+
+  const word = ['S', 'U', 'B', 'H', 'A'];
 
   useGSAP(() => {
     const tl = gsap.timeline();
+    tl.fromTo(container.current.querySelector('.intro-text'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" });
 
-    tl.fromTo(textTitle.current, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1, ease: "power4.out" })
-      .fromTo(subtitle.current, { opacity: 0, y: 20 }, { opacity: 0.8, y: 0, duration: 1, ease: "power3.out" }, "-=0.5")
-      .fromTo(imageContainer.current, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.5, ease: "elastic.out(1, 0.5)" }, "-=1");
+    // Ascii dot-matrix animation
+    const asciiTl = gsap.timeline();
+    word.forEach((char, index) => {
+      asciiTl.to(`.ascii-block-${index}`, {
+        opacity: 1,
+        duration: 0.01,
+        stagger: {
+          each: 0.03,
+          from: "start"
+        }
+      });
+    });
 
-    // Floating animation for image
-    gsap.to(imageContainer.current, {
-      y: -20,
-      duration: 3,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
+    tl.add(asciiTl, "-=0.5")
+      .fromTo(subtitle.current, { opacity: 0, y: 20 }, { opacity: 0.8, y: 0, duration: 1, ease: "power2.out" }, "-=0.2")
+      .fromTo(container.current.querySelector('.cta-buttons'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, "-=0.6");
+
+    // Scroll-under pinning effect
+    gsap.to(container.current, {
+      scrollTrigger: {
+        trigger: container.current,
+        start: "top top",
+        end: "bottom top",
+        pin: true,
+        pinSpacing: false, // Allows next sections to scroll over
+        scrub: true,
+      },
+      scale: 0.95,
+      opacity: 0.3,
+      ease: "none"
     });
   }, { scope: container });
 
-  return (
-    <section ref={container} className="min-h-screen pt-20 px-6 max-w-7xl mx-auto flex flex-col md:flex-row justify-center md:items-center text-white gap-12">
-      {/* Left side text */}
-      <div className="flex flex-col items-center md:items-start text-center md:text-left md:w-1/2">
-        <div className="glitch-wrapper mb-4">
-          <h1
-            ref={textTitle}
-            className="glitch text-5xl md:text-7xl font-extrabold tracking-tight pb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400"
-            data-text="SUBHAJIT PATRA"
-          >
-            SUBHAJIT PATRA
-          </h1>
-        </div>
-        <p ref={subtitle} className="mt-4 text-xl md:text-2xl font-light text-slate-300 max-w-lg">
-          Frontend Developer crafting smooth, immersive web experiences.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
-          <a href="#projects" className="px-8 py-3 rounded-full bg-white text-slate-900 font-semibold hover:bg-slate-200 transition duration-300">
-            View Work
-          </a>
-          <a href="#contact" className="px-8 py-3 rounded-full glass font-semibold hover:bg-white/10 transition duration-300 text-white">
-            Contact Me
-          </a>
-          <a href="/Resume.pdf" download="Subhajit_Patra_Resume.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-3 rounded-full border border-white/20 font-semibold hover:bg-white/10 transition duration-300 text-white flex items-center gap-2">
-            My Resume
-          </a>
-        </div>
-      </div>
+  const asciiLetters = {
+    S: [
+      " ██████ ",
+      "██      ",
+      " █████  ",
+      "     ██ ",
+      "██████  "
+    ],
+    U: [
+      "██    ██",
+      "██    ██",
+      "██    ██",
+      "██    ██",
+      " ██████ "
+    ],
+    B: [
+      "██████  ",
+      "██   ██ ",
+      "██████  ",
+      "██   ██ ",
+      "██████  "
+    ],
+    H: [
+      "██   ██",
+      "██   ██",
+      "███████",
+      "██   ██",
+      "██   ██"
+    ],
+    A: [
+      " █████ ",
+      "██   ██",
+      "███████",
+      "██   ██",
+      "██   ██"
+    ]
+  };
 
-      {/* Right side circular floating photo */}
-      <div className="md:w-1/2 flex justify-center md:justify-end mt-10 md:mt-0 relative">
-        <div className="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full w-full h-full z-0"></div>
-        <div ref={imageContainer} className="relative z-10 w-64 h-64 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/10 shadow-[0_0_50px_rgba(255,255,255,0.1)]">
-          <img src={heroImage} alt="Subhajit Patra" className="w-full h-full object-cover" />
+  return (
+    <section ref={container} className="relative min-h-screen pt-20 px-6 w-full flex flex-col items-center justify-center overflow-hidden z-0">
+      <ParticleBackground />
+
+      <div className="max-w-7xl mx-auto w-full flex flex-col items-center justify-center relative z-10 gap-12 text-center">
+        <div className="flex flex-col items-center w-full">
+          <div className="mb-8 w-full flex flex-col items-center">
+            <p className="intro-text text-white/60 font-mono text-lg md:text-3xl mb-6">Hi, I am</p>
+
+            {/* ASCII Art Container */}
+            <div className="flex gap-2 sm:gap-3 md:gap-5 lg:gap-6 justify-center w-full">
+              {word.map((char, index) => (
+                <pre key={index} className="text-cyberGreen font-bold leading-[1.1] text-xs sm:text-base md:text-2xl lg:text-[2.5rem] cursor-default text-left">
+                  {asciiLetters[char].map((row, rIndex) => (
+                    <div key={rIndex}>
+                      {row.split('').map((block, bIndex) => (
+                        <span
+                          key={bIndex}
+                          className={`ascii-block-${index} opacity-0 inline-block`}
+                          style={{ width: block === ' ' ? '1ch' : 'auto' }}
+                        >
+                          {block === ' ' ? '\u00A0' : block}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </pre>
+              ))}
+            </div>
+          </div>
+
+          <p ref={subtitle} className="mt-6 text-xl md:text-2xl lg:text-3xl font-light text-cyberText/80 font-mono flex items-center justify-center h-10 w-full">
+            <span className="mr-3 text-cyberGreen">&gt;</span>
+            {currentText}
+            <span className="w-4 h-6 ml-1 bg-cyberGreen inline-block animate-pulse"></span>
+          </p>
+
+          <div className="cta-buttons mt-14 flex flex-wrap gap-4 justify-center">
+            <a href="#projects" className="px-8 py-3 rounded-full bg-cyberGreen/10 border border-cyberGreen text-cyberGreen font-semibold shadow-[0_0_10px_rgba(0,255,156,0.1)] hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,255,156,0.5)] hover:bg-cyberGreen/20 transition-all duration-300 font-mono text-sm">
+              [View_Work]
+            </a>
+            <a href="#contact" className="px-8 py-3 rounded-full glass font-bold text-cyberText hover:border-cyberGreen hover:text-cyberGreen transition-all duration-300 font-mono text-sm">
+              Init_Contact
+            </a>
+            <a href="/Resume.pdf" download="Subhajit_Patra_Resume.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-3 flex items-center rounded-full glass border border-white/10 font-bold text-cyberText hover:border-cyberGreen/50 hover:text-cyberGreen transition-all duration-300 gap-2 font-mono text-sm">
+              Fetch_Resume()
+            </a>
+          </div>
         </div>
       </div>
     </section>

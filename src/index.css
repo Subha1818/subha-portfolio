@@ -4,70 +4,75 @@
 
 body {
   margin: 0;
-  background-color: #020617; /* Slate 950 */
-  background-image: radial-gradient(circle at top, #0f172a, #020617 80%);
+  background-color: #0B0F0C; /* Cyber Black */
   font-family: 'Outfit', sans-serif;
-  color: #f8fafc; /* Slate 50 */
+  color: #E6FDF5; /* Cyber Text */
   overflow-x: hidden;
+  /* Smooth scrolling style natively */
+  scroll-behavior: smooth;
 }
 
 /* Base custom classes to be used in components */
 @layer utilities {
   .glass {
-    @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl;
+    @apply bg-[#0F172A]/70 backdrop-blur-md border border-[#00FF9C]/20 shadow-[0_4px_30px_rgba(0,255,156,0.05)];
   }
 }
 
-.glitch-wrapper {
+/* Controlled Cyber Glitch Effect */
+.cyber-glitch-active {
   position: relative;
   display: inline-block;
+  animation: single-glitch 0.4s cubic-bezier(.25, .46, .45, .94) both;
 }
 
-.glitch {
-  position: relative;
-  color: white;
-  z-index: 1;
-}
-
-.glitch::before,
-.glitch::after {
+.cyber-glitch-active::before,
+.cyber-glitch-active::after {
   content: attr(data-text);
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: transparent;
+  opacity: 0.8;
+  pointer-events: none;
 }
 
-.glitch::before {
+.cyber-glitch-active::before {
   left: 2px;
-  text-shadow: -2px 0 #ff00c1;
-  clip: rect(44px, 450px, 56px, 0);
-  animation: glitch-anim 5s infinite linear alternate-reverse;
+  text-shadow: -1px 0 #00FF9C;
+  clip-path: inset(10% 0 80% 0);
+  animation: glitch-anim-slice 0.4s cubic-bezier(.25, .46, .45, .94) both;
 }
 
-.glitch::after {
+.cyber-glitch-active::after {
   left: -2px;
-  text-shadow: -2px 0 #00fff9;
-  clip: rect(44px, 450px, 56px, 0);
-  animation: glitch-anim2 5s infinite linear alternate-reverse;
+  text-shadow: 1px 0 #7CF9C6, -1px 0 #FF003C;
+  clip-path: inset(80% 0 10% 0);
+  animation: glitch-anim-slice-reverse 0.4s cubic-bezier(.25, .46, .45, .94) both;
 }
 
-@keyframes glitch-anim {
-  0% { clip: rect(40px, 9999px, 89px, 0); }
-  20% { clip: rect(81px, 9999px, 12px, 0); }
-  40% { clip: rect(54px, 9999px, 78px, 0); }
-  60% { clip: rect(100px, 9999px, 8px, 0); }
-  80% { clip: rect(22px, 9999px, 54px, 0); }
-  100% { clip: rect(89px, 9999px, 11px, 0); }
+@keyframes single-glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 1px) }
+  40% { transform: translate(-1px, -1px) }
+  60% { transform: translate(2px, 1px) }
+  80% { transform: translate(1px, -1px) }
+  100% { transform: translate(0) }
 }
 
-@keyframes glitch-anim2 {
-  0% { clip: rect(12px, 9999px, 59px, 0); }
-  20% { clip: rect(98px, 9999px, 89px, 0); }
-  40% { clip: rect(2px, 9999px, 20px, 0); }
-  60% { clip: rect(34px, 9999px, 100px, 0); }
-  80% { clip: rect(81px, 9999px, 34px, 0); }
-  100% { clip: rect(12px, 9999px, 90px, 0); }
+@keyframes glitch-anim-slice {
+  0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 1px) }
+  25% { clip-path: inset(40% 0 20% 0); transform: translate(2px, -1px) }
+  50% { clip-path: inset(80% 0 5% 0); transform: translate(-1px, 2px) }
+  75% { clip-path: inset(10% 0 60% 0); transform: translate(1px, -2px) }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); opacity: 0; }
+}
+
+@keyframes glitch-anim-slice-reverse {
+  0% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -1px) }
+  25% { clip-path: inset(20% 0 40% 0); transform: translate(-2px, 1px) }
+  50% { clip-path: inset(5% 0 80% 0); transform: translate(1px, -2px) }
+  75% { clip-path: inset(60% 0 10% 0); transform: translate(-1px, 2px) }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); opacity: 0; }
 }

@@ -6,6 +6,13 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        cyberBlack: '#0B0F0C',
+        cyberGreen: '#00FF9C',
+        cyberPanel: '#0F172A',
+        cyberAccent: '#7CF9C6',
+        cyberText: '#E6FDF5',
+      },
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
         outfit: ['Outfit', 'sans-serif'],
