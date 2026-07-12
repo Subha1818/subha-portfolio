@@ -9,8 +9,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-
 import parnacareImg from "../assets/project1.png";
+import logiflowImg from "../assets/project_logiflow.png";
 import rannagharImg from "../assets/project2.png";
 import studentsphereImg from "../assets/project3.png";
 
@@ -37,6 +37,21 @@ function Projects() {
         "Eliminates double-booking and centralizes patient history.",
       challenges:
         "Implementing real-time scheduling synchronization across users.",
+    },
+
+    {
+      name: "LogiFlow",
+      desc: "Smart Supply Chain Management System. Automate your logistics with ease.",
+      img: logiflowImg,
+      tags: ["React", "Express", "MongoDB"],
+      live: "https://logiflow-gold.vercel.app",
+      code: "https://github.com/Subha1818/LogiFlow",
+      whyBuilt:
+        "To simplify the complex process of supply chain management using modern technology and automation.",
+      problemSolved:
+        "Provides real-time tracking, route optimization, and automated inventory management, reducing delays and costs.",
+      challenges:
+        "Building a real-time tracking system with map integration and performance optimization.",
     },
 
     {
