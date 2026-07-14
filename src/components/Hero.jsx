@@ -162,7 +162,7 @@ function Hero() {
             <a href="#contact" className="px-8 py-3 rounded-full glass font-bold text-cyberText hover:border-cyberGreen hover:text-cyberGreen transition-all duration-300 font-mono text-sm">
               Init_Contact
             </a>
-            <a href="/Resume.pdf" download="Subhajit_Patra_Resume.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-3 flex items-center rounded-full glass border border-white/10 font-bold text-cyberText hover:border-cyberGreen/50 hover:text-cyberGreen transition-all duration-300 gap-2 font-mono text-sm">
+            <a href="/Resume_july_2026.pdf" download="Subhajit_Patra_Resume.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-3 flex items-center rounded-full glass border border-white/10 font-bold text-cyberText hover:border-cyberGreen/50 hover:text-cyberGreen transition-all duration-300 gap-2 font-mono text-sm">
               Fetch_Resume()
             </a>
           </div>
